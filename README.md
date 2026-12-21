@@ -25,6 +25,10 @@
 
 ---
 
+<div align="center">
+  <img src="https://profile-readme-generator.com/assets/snake.svg" alt="Snake animation" />
+</div>
+
 ## 📌 Overview
 
 TrafficVision AI is a computer-vision mini project that classifies traffic-sign images using a Convolutional Neural Network (CNN). Users can upload a traffic-sign image through a Streamlit web interface and view the predicted class and confidence information.
