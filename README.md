@@ -1,115 +1,104 @@
-# Traffic Sign Recognition AI
+<div align="center">
 
-A CNN-based traffic sign image classification project built with **Python, TensorFlow/Keras, and Streamlit**. The application allows a user to upload a traffic sign image and receive a predicted class with confidence information.
+# 🚦 TRAFFICVISION AI
+### Traffic Sign Recognition System
 
-> **Project scope:** This project performs image classification. It does not draw bounding boxes or detect multiple traffic signs in a scene. The current dataset/model scope is the **German Traffic Sign Recognition Benchmark (GTSRB)**, not an Indian traffic-sign dataset.
+**An AI-powered traffic sign image classification project built with Python, TensorFlow/Keras, and Streamlit.**
 
-## Table of Contents
+<p>
+  <img src="https://img.shields.io/badge/Python-3.12-blue?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/TensorFlow-Keras-orange?style=for-the-badge&logo=tensorflow&logoColor=white" alt="TensorFlow">
+  <img src="https://img.shields.io/badge/Interface-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit">
+  <img src="https://img.shields.io/badge/Domain-Computer%20Vision-purple?style=for-the-badge" alt="Computer Vision">
+</p>
 
-- [Overview](#overview)
-- [Features](#features)
-- [Technology Stack](#technology-stack)
-- [Dataset](#dataset)
-- [Model and Evaluation](#model-and-evaluation)
-- [Trust Lab](#trust-lab)
-- [Application Pages](#application-pages)
-- [Project Structure](#project-structure)
-- [Installation](#installation)
-- [Run the Application](#run-the-application)
-- [How to Use](#how-to-use)
-- [Limitations](#limitations)
-- [Future Improvements](#future-improvements)
-- [Academic Project Information](#academic-project-information)
+<p>
+  <img src="https://img.shields.io/badge/Dataset-GTSRB-00599C?style=flat-square" alt="GTSRB">
+  <img src="https://img.shields.io/badge/Model-CNN-success?style=flat-square" alt="CNN">
+  <img src="https://img.shields.io/badge/Platform-Web%20App-informational?style=flat-square" alt="Web App">
+  <img src="https://img.shields.io/badge/Project-Academic%20Mini%20Project-lightgrey?style=flat-square" alt="Academic Project">
+</p>
 
-## Overview
+**[Overview](#-overview) · [Features](#-key-features) · [Installation](#-installation) · [Usage](#-how-to-use) · [Model](#-model--evaluation) · [Limitations](#-limitations)**
 
-Traffic Sign Recognition AI is an academic mini project that classifies traffic-sign images into the supported GTSRB classes. It uses a Convolutional Neural Network (CNN) implemented with TensorFlow/Keras. A Streamlit interface provides a simple way to upload an image and view the model's prediction.
+</div>
 
-The project also includes a Trust Lab workflow for examining confidence calibration and model behaviour under image corruption.
+---
 
-## Features
+## 📌 Overview
 
-- Upload a traffic-sign image for classification.
-- Display the predicted traffic-sign class.
-- Display model confidence information.
-- Use a CNN model built with TensorFlow/Keras.
-- Streamlit-based web interface.
-- Model information and project/team information pages.
-- Confidence calibration and ACCEPT/ABSTAIN decision support in the Trust Lab workflow.
-- Corruption testing and degradation-curve analysis, where the relevant experiment assets and scripts are included in the project.
+TrafficVision AI is a computer-vision mini project that classifies traffic-sign images using a Convolutional Neural Network (CNN). Users can upload a traffic-sign image through a Streamlit web interface and view the predicted class and confidence information.
 
-## Technology Stack
+The project uses the **German Traffic Sign Recognition Benchmark (GTSRB)** dataset and TensorFlow/Keras for model development.
 
-| Component | Technology |
+> **Project scope:** This implementation performs image classification. It does not currently detect multiple signs in a scene or draw bounding boxes.
+
+## ✨ Key Features
+
+- 🖼️ **Image Recognition** — upload a traffic-sign image for classification.
+- 🧠 **CNN Model** — deep-learning model built with TensorFlow/Keras.
+- 📊 **Prediction Confidence** — view confidence information with the predicted class.
+- 🧪 **Trust Lab Experiments** — calibration and robustness-analysis workflow.
+- ⚖️ **ACCEPT / ABSTAIN** — confidence-based decision behaviour.
+- 🌐 **Streamlit Interface** — simple browser-based application.
+- 📚 **Model Information** — view information about the model.
+- 👥 **About Team** — project and team information page.
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
 |---|---|
-| Programming language | Python |
-| Machine learning framework | TensorFlow / Keras |
-| Model type | Convolutional Neural Network (CNN) |
-| User interface | Streamlit |
-| Dataset | German Traffic Sign Recognition Benchmark (GTSRB) |
+| Python | Main programming language |
+| TensorFlow / Keras | Deep-learning model |
+| CNN | Traffic-sign image classification |
+| Streamlit | Web application interface |
+| GTSRB | Traffic-sign image dataset |
 
-## Dataset
+## 🧠 Model & Evaluation
 
-The project uses the **German Traffic Sign Recognition Benchmark (GTSRB)** dataset.
-
-GTSRB contains labelled images of German traffic signs. The model is trained to classify images into the classes represented in the dataset and label mapping used by this project.
-
-**Important:** The model should not be described as an Indian traffic-sign recognition model unless it is retrained and evaluated on an appropriate Indian traffic-sign dataset.
-
-## Model and Evaluation
-
-The classifier is based on a Convolutional Neural Network (CNN). The application preprocesses an uploaded image and passes it to the trained model to obtain class scores and a predicted label.
+The project uses a Convolutional Neural Network (CNN) to classify traffic-sign images into the supported GTSRB classes.
 
 ### Calibration experiment
 
-The project notes report the following temperature-scaling experiment:
+The project experiment notes report the following temperature-scaling results:
 
-| Metric | Reported value |
+| Metric | Reported result |
 |---|---:|
-| Temperature (T) | 0.4884 |
-| Validation ECE before calibration | 0.0072 |
-| Validation ECE after calibration | 0.0010 |
+| Temperature (T) | `0.4884` |
+| Validation ECE before calibration | `0.0072` |
+| Validation ECE after calibration | `0.0010` |
 
-Temperature scaling reduced the reported validation Expected Calibration Error (ECE) from **0.0072 to 0.0010** in that experiment.
+Temperature scaling reduced the reported validation Expected Calibration Error (ECE) from `0.0072` to `0.0010`.
 
-**Evaluation caveat:** The reported validation split was created from the training data. Similar or near-duplicate images of the same physical sign may therefore appear across the split. This can make validation results optimistic. A track-wise or source-group-wise split, followed by retraining and reevaluation, is a recommended next step.
+**Evaluation note:** The reported validation split was created from training data. Similar or near-duplicate images of the same physical sign may occur across the split, so the result may be optimistic. A track-wise or source-group-wise split and a fresh evaluation are recommended.
 
-## Trust Lab
+## 🧪 Trust Lab
 
-The Trust Lab work focuses on how confidently the model makes predictions and how its behaviour changes when image quality is degraded.
+The Trust Lab workflow explores model confidence and performance under image degradation.
 
-Reported concepts include:
+- **Temperature scaling:** adjusts confidence scores for calibration.
+- **ECE:** measures the gap between confidence and observed accuracy.
+- **ACCEPT / ABSTAIN:** supports withholding a prediction when it does not meet the configured confidence condition.
+- **Corruption testing:** examines predictions on altered images.
+- **Degradation curves:** show how performance changes as corruption severity increases.
 
-- **Temperature scaling:** adjusts confidence scores to improve calibration.
-- **ECE (Expected Calibration Error):** measures the difference between predicted confidence and observed accuracy across confidence groups.
-- **ACCEPT / ABSTAIN:** supports withholding a prediction when confidence does not meet the configured acceptance condition.
-- **Corruption testing:** examines model behaviour on altered or degraded images.
-- **Degradation curves:** summarize performance as corruption severity changes.
+Refer to the experiment scripts and outputs in the repository for the exact corruption settings and results.
 
-Use the experiment outputs and scripts present in the repository for the exact tested corruption types, severity levels, and plots.
+## 📂 Application Pages
 
-## Application Pages
+The Streamlit application includes these pages:
 
-The Streamlit application is organized into these pages:
+| Page / File | Purpose |
+|---|---|
+| `app.py` | Main application entry point |
+| `ui.py` | User-interface components |
+| `predict.py` | Prediction workflow |
+| `sign_labels.py` | Traffic-sign label mapping |
+| `pages/1_Image_Recognition.py` | Image upload and recognition |
+| `pages/2_Model_Information.py` | Model information |
+| `pages/3_About_Team.py` | Project/team information |
 
-- **Home:** project landing page.
-- **Image Recognition:** upload an image and view the classification result.
-- **Model Information:** information about the trained model.
-- **About Team:** project/team information.
-
-The project files referenced by the application include:
-
-- `app.py`
-- `ui.py`
-- `predict.py`
-- `sign_labels.py`
-- `pages/1_Image_Recognition.py`
-- `pages/2_Model_Information.py`
-- `pages/3_About_Team.py`
-
-## Project Structure
-
-The following is a high-level structure based on the project files described for this application. Your local repository may contain additional files, datasets, model weights, notebooks, or experiment outputs.
+## 📁 Project Structure
 
 ```text
 traffic-sign-recognition2/
@@ -118,6 +107,7 @@ traffic-sign-recognition2/
 ├── ui.py
 ├── predict.py
 ├── sign_labels.py
+│
 ├── pages/
 │   ├── 1_Image_Recognition.py
 │   ├── 2_Model_Information.py
@@ -125,12 +115,13 @@ traffic-sign-recognition2/
 │
 ├── requirements.txt
 ├── README.md
-└── [model files, dataset files, and experiment assets, if included]
+│
+└── [model weights, dataset and experiment assets, if included]
 ```
 
-Check the actual repository before adding any extra filenames to this tree.
+This is a high-level structure. Keep only files and folders that actually exist in your GitHub repository; add any additional training scripts, notebooks, datasets, or model files after checking the repository.
 
-## Installation
+## ⚙️ Installation
 
 ### 1. Clone the repository
 
@@ -141,19 +132,19 @@ cd traffic-sign-recognition2
 
 ### 2. Create a virtual environment
 
-On Windows PowerShell:
+For Windows PowerShell:
 
 ```powershell
 py -3.12 -m venv venv
 ```
 
-### 3. Activate the virtual environment
+### 3. Activate the environment
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-If PowerShell blocks activation, you can use Command Prompt instead:
+If PowerShell prevents activation, use Command Prompt:
 
 ```cmd
 venv\Scripts\activate.bat
@@ -161,78 +152,83 @@ venv\Scripts\activate.bat
 
 ### 4. Install dependencies
 
-If the repository contains `requirements.txt`, run:
+If `requirements.txt` is present in the repository:
 
 ```powershell
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-If dependency installation fails, check the Python and TensorFlow versions specified by the project before changing package versions.
+## ▶️ Run the Application
 
-## Run the Application
-
-From the project root directory, with the virtual environment activated, run:
+From the project root directory, with the virtual environment activated:
 
 ```powershell
 streamlit run app.py
 ```
 
-Streamlit will print a local URL in the terminal. Open that URL in your browser.
+Open the local URL printed in your terminal by Streamlit.
 
-## How to Use
+## 🖥️ How to Use
 
-1. Start the Streamlit application.
+1. Launch the Streamlit application.
 2. Open the **Image Recognition** page.
 3. Upload a supported traffic-sign image.
 4. Wait for the model to process the image.
-5. Review the predicted class and the confidence information shown by the application.
+5. Review the predicted class and confidence information.
 
-For meaningful results, use a clear image that resembles the dataset's traffic-sign images.
+For better results, use a clear image similar to the images represented in the training dataset.
 
-## Limitations
+## ⚠️ Limitations
 
-- The current implementation is an **image classifier**, not a full object-detection system.
-- It does not currently provide bounding boxes for traffic signs.
-- The model is based on GTSRB and should not be assumed to recognize Indian traffic signs reliably.
-- The current application scope is image upload/classification; webcam-based real-time recognition is not included in the described scope.
-- Performance can be affected by blur, lighting, angle, occlusion, image quality, and signs that differ from the training dataset.
-- The validation results may be optimistic because the reported split may contain related or near-duplicate images across training and validation data.
+- This is an image-classification project, not an object-detection system.
+- It does not currently provide bounding boxes or multi-sign localization.
+- The model uses GTSRB, which contains German traffic-sign classes; it should not be presented as an Indian traffic-sign model.
+- The described application supports image upload/classification; webcam-based real-time recognition is not part of the current scope.
+- Blur, lighting, viewing angle, occlusion, and out-of-dataset signs can affect predictions.
+- The reported validation metrics may be optimistic because of the validation-split limitation described above.
 
-## Future Improvements
+## 🚀 Future Improvements
 
-- Evaluate with a track-wise or source-group-wise split to reduce near-duplicate data leakage.
-- Retrain and report results using a clearly documented independent test set.
-- Add an object-detection model if bounding-box localization or multiple-sign detection is required.
-- Collect and evaluate on an appropriate Indian traffic-sign dataset before claiming Indian-road support.
-- Add webcam or video inference only after implementing and testing that functionality.
-- Improve robustness testing across lighting, blur, weather, occlusion, and other real-world conditions.
-- Document exact dataset preparation, training settings, model files, and reproducible evaluation commands.
+- Create a track-wise or source-group-wise validation split and retrain the model.
+- Evaluate on a clearly separated test set.
+- Add object detection if localization and multiple-sign detection are required.
+- Train and evaluate on an appropriate Indian traffic-sign dataset before claiming Indian-road support.
+- Add webcam/video inference after implementing and testing it.
+- Expand robustness testing for lighting, blur, weather, and occlusion.
+- Document reproducible training and evaluation steps.
 
-## Academic Project Information
+## 🎓 Academic Project Details
 
-**Project Title:** Traffic Sign Recognition AI  
-**Domain:** Computer Vision and Intelligent Transportation  
-**Primary Tools:** Python and TensorFlow  
-**Interface:** Streamlit  
-**Dataset:** German Traffic Sign Recognition Benchmark (GTSRB)  
-**Model:** Convolutional Neural Network (CNN)
+| Field | Details |
+|---|---|
+| Project Title | Traffic Sign Recognition AI |
+| Domain | Computer Vision & Intelligent Transportation |
+| Primary Tools | Python, TensorFlow/Keras |
+| Interface | Streamlit |
+| Dataset | German Traffic Sign Recognition Benchmark (GTSRB) |
+| Model | Convolutional Neural Network (CNN) |
 
-### Student / Team Details
+### Project Team
 
-Replace the placeholders below with your actual academic details:
+Update these placeholders with your actual information.
 
-- **Student Name:** [Your Name]
-- **USN / Roll Number:** [Your USN or Roll Number]
-- **Department:** [Department Name]
-- **College:** [College Name]
-- **Guide:** [Guide Name]
-- **Academic Year:** [Academic Year]
+- **Student Name:** Your Name
+- **USN / Roll Number:** Your USN / Roll Number
+- **Department:** Your Department
+- **College:** Your College
+- **Project Guide:** Guide Name
+- **Academic Year:** Academic Year
 
-## Acknowledgements
+## 🙏 Acknowledgement
 
-This project uses the German Traffic Sign Recognition Benchmark (GTSRB) as its dataset source. Please retain the dataset's original terms of use and cite the dataset appropriately in your academic report and presentation.
+This project uses the German Traffic Sign Recognition Benchmark (GTSRB). Please follow the dataset's terms of use and cite the dataset appropriately in your project report and presentation.
 
 ---
 
-**Note:** This README describes the project scope and experiment values supplied for this project. Before submission, verify that every listed page, script, dependency, model artifact, and experiment output is present in the GitHub repository and update this document if the repository has changed.
+<div align="center">
+
+**TRAFFICVISION AI**  
+*Computer Vision • Deep Learning • Traffic Sign Classification*
+
+</div>
