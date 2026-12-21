@@ -1,194 +1,238 @@
-# 🚦 Traffic Sign Recognition (Trust Lab)
+# Traffic Sign Recognition AI
 
-VTU 5th Semester CSE Mini Project.
+A CNN-based traffic sign image classification project built with **Python, TensorFlow/Keras, and Streamlit**. The application allows a user to upload a traffic sign image and receive a predicted class with confidence information.
 
-A Streamlit app that recognises traffic signs with a Convolutional Neural Network trained on the
-German Traffic Sign Recognition Benchmark (GTSRB). It shows calibrated confidence, can abstain
-when confidence is low, and reports how accuracy drops under image corruption.
+> **Project scope:** This project performs image classification. It does not draw bounding boxes or detect multiple traffic signs in a scene. The current dataset/model scope is the **German Traffic Sign Recognition Benchmark (GTSRB)**, not an Indian traffic-sign dataset.
 
-The model classifies an uploaded photo into one of **43 traffic sign classes**, shows the
-predicted sign name with **calibrated** confidence, and returns an ACCEPT / ABSTAIN
-decision using a threshold chosen on a validation split.
+## Table of Contents
 
-<img width="576" height="495" alt="sign_examples" src="https://github.com/user-attachments/assets/c42a195a-671e-4333-9318-00bf826ded3c" />
+- [Overview](#overview)
+- [Features](#features)
+- [Technology Stack](#technology-stack)
+- [Dataset](#dataset)
+- [Model and Evaluation](#model-and-evaluation)
+- [Trust Lab](#trust-lab)
+- [Application Pages](#application-pages)
+- [Project Structure](#project-structure)
+- [Installation](#installation)
+- [Run the Application](#run-the-application)
+- [How to Use](#how-to-use)
+- [Limitations](#limitations)
+- [Future Improvements](#future-improvements)
+- [Academic Project Information](#academic-project-information)
 
+## Overview
 
-## What the Trust Lab does
+Traffic Sign Recognition AI is an academic mini project that classifies traffic-sign images into the supported GTSRB classes. It uses a Convolutional Neural Network (CNN) implemented with TensorFlow/Keras. A Streamlit interface provides a simple way to upload an image and view the model's prediction.
 
-- **Corruption engine** (`corrupt_m3.py`): six deterministic corruptions — fog, glare,
-  blur, rain, occlusion (hand-placed black patch), JPEG — at severity 0–5, applied to
-  the 32×32 model inputs. All randomness is seeded; output is byte-identical across runs.
-- **Calibrated confidence** (`calibrate_m2.py`): temperature scaling (T = 0.4884) fit on
-  a validation split; Expected Calibration Error (ECE) reduced from 0.0072 to 0.0010.
-- **ACCEPT / ABSTAIN badge**: abstention threshold tau = 0.9990 chosen on validation
-  (coverage-targeted: accept top 95 %, abstain bottom 5 %). On the test set this covers
-  ~87.12 % of images at ~99.32 % accuracy among accepted.
-- **Degradation curves**: precomputed offline by `corrupt_m3.py` and cached as
-  `results/degradation_curves.json` (n = 500, deterministic sample, timestamped); shown
-  on the Image Recognition page.
-- **Honesty rules**: no fabricated accuracy numbers; no "accurate", "safe", or
-  "production-ready" wording; every simplification is labelled (e.g. hand-placed
-  occlusion patch, not an adversarial attack); mock data would carry a visible MOCK badge.
-- **Failure atlas** (embeddings → UMAP) is planned but not yet implemented; no artifact
-  exists yet.
-- **Cut from scope**: voice output, LLM chat, theming, live webcam.
+The project also includes a Trust Lab workflow for examining confidence calibration and model behaviour under image corruption.
 
-## How it works
+## Features
 
-- **Input:** any JPG or PNG traffic sign photo.
-- **Preprocessing:** image converted to RGB, resized to 32×32, pixel values divided by 255.
-- **Model:** Conv2D(32) → MaxPool → Conv2D(64) → MaxPool → Flatten → Dense(128) →
-  Dropout(0.5) → Dense(43, softmax). Input shape (32, 32, 3).
-- **Output:** predicted class, sign name, calibrated confidence, and ACCEPT/ABSTAIN decision.
+- Upload a traffic-sign image for classification.
+- Display the predicted traffic-sign class.
+- Display model confidence information.
+- Use a CNN model built with TensorFlow/Keras.
+- Streamlit-based web interface.
+- Model information and project/team information pages.
+- Confidence calibration and ACCEPT/ABSTAIN decision support in the Trust Lab workflow.
+- Corruption testing and degradation-curve analysis, where the relevant experiment assets and scripts are included in the project.
 
-## Project structure
+## Technology Stack
 
-```
-TrafficSignRecognition_Final/
-├── app.py                      # Home page
+| Component | Technology |
+|---|---|
+| Programming language | Python |
+| Machine learning framework | TensorFlow / Keras |
+| Model type | Convolutional Neural Network (CNN) |
+| User interface | Streamlit |
+| Dataset | German Traffic Sign Recognition Benchmark (GTSRB) |
+
+## Dataset
+
+The project uses the **German Traffic Sign Recognition Benchmark (GTSRB)** dataset.
+
+GTSRB contains labelled images of German traffic signs. The model is trained to classify images into the classes represented in the dataset and label mapping used by this project.
+
+**Important:** The model should not be described as an Indian traffic-sign recognition model unless it is retrained and evaluated on an appropriate Indian traffic-sign dataset.
+
+## Model and Evaluation
+
+The classifier is based on a Convolutional Neural Network (CNN). The application preprocesses an uploaded image and passes it to the trained model to obtain class scores and a predicted label.
+
+### Calibration experiment
+
+The project notes report the following temperature-scaling experiment:
+
+| Metric | Reported value |
+|---|---:|
+| Temperature (T) | 0.4884 |
+| Validation ECE before calibration | 0.0072 |
+| Validation ECE after calibration | 0.0010 |
+
+Temperature scaling reduced the reported validation Expected Calibration Error (ECE) from **0.0072 to 0.0010** in that experiment.
+
+**Evaluation caveat:** The reported validation split was created from the training data. Similar or near-duplicate images of the same physical sign may therefore appear across the split. This can make validation results optimistic. A track-wise or source-group-wise split, followed by retraining and reevaluation, is a recommended next step.
+
+## Trust Lab
+
+The Trust Lab work focuses on how confidently the model makes predictions and how its behaviour changes when image quality is degraded.
+
+Reported concepts include:
+
+- **Temperature scaling:** adjusts confidence scores to improve calibration.
+- **ECE (Expected Calibration Error):** measures the difference between predicted confidence and observed accuracy across confidence groups.
+- **ACCEPT / ABSTAIN:** supports withholding a prediction when confidence does not meet the configured acceptance condition.
+- **Corruption testing:** examines model behaviour on altered or degraded images.
+- **Degradation curves:** summarize performance as corruption severity changes.
+
+Use the experiment outputs and scripts present in the repository for the exact tested corruption types, severity levels, and plots.
+
+## Application Pages
+
+The Streamlit application is organized into these pages:
+
+- **Home:** project landing page.
+- **Image Recognition:** upload an image and view the classification result.
+- **Model Information:** information about the trained model.
+- **About Team:** project/team information.
+
+The project files referenced by the application include:
+
+- `app.py`
+- `ui.py`
+- `predict.py`
+- `sign_labels.py`
+- `pages/1_Image_Recognition.py`
+- `pages/2_Model_Information.py`
+- `pages/3_About_Team.py`
+
+## Project Structure
+
+The following is a high-level structure based on the project files described for this application. Your local repository may contain additional files, datasets, model weights, notebooks, or experiment outputs.
+
+```text
+traffic-sign-recognition2/
+│
+├── app.py
+├── ui.py
+├── predict.py
+├── sign_labels.py
 ├── pages/
-│   ├── 1_Image_Recognition.py  # Upload an image, calibrated top-3, ACCEPT/ABSTAIN, curves
-│   ├── 2_Model_Information.py  # Model Card (real metrics + limitations)
-│   └── 3_About_Team.py        # Project credits
-├── predict.py                  # Inference helpers (model loading, preprocessing)
-├── sign_labels.py              # The 43 GTSRB class names
-├── eval_m1.py                  # M1: held-out eval + leakage check -> results/*.json
-├── calibrate_m2.py             # M2: temperature scaling + abstention threshold
-├── corrupt_m3.py               # M3: corruption engine + degradation curves
-├── model/                      # Trained .keras models
-├── results/                    # Evaluation reports, graphs, JSON artifacts
-├── dataset/                    # GTSRB data (not committed)
+│   ├── 1_Image_Recognition.py
+│   ├── 2_Model_Information.py
+│   └── 3_About_Team.py
+│
 ├── requirements.txt
-└── AGENTS.md / STATUS.md / BLOCKERS.md / DECISIONS.md / TODO.md
+├── README.md
+└── [model files, dataset files, and experiment assets, if included]
 ```
 
-## How to run locally
+Check the actual repository before adding any extra filenames to this tree.
 
-1. Clone this repository and open a terminal in the project folder.
+## Installation
 
-2. Create and activate a virtual environment:
-
-   ```bash
-   python -m venv venv
-   venv\Scripts\activate        # Windows
-   # source venv/bin/activate   # macOS / Linux
-   ```
-
-   Use `venv/Scripts/python` (Python 3.11). The Microsoft Store `python` shim is not usable.
-
-3. Install the dependencies:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. Make sure the trained model exists at `model/traffic_sign_model.keras`.
-
-5. Start the app (run from the project root so model/results paths resolve):
-
-   ```bash
-   python -m streamlit run app.py
-   ```
-
-6. The app opens at `http://localhost:8501`.
-
-The full GTSRB dataset is not committed. Download it into `dataset/` before running the training or evaluation scripts (`pip install -r requirements-train.txt`).
-
-To skip the web interface and test a single image from the command line:
+### 1. Clone the repository
 
 ```bash
-python predict.py
+git clone https://github.com/manoj22-jd/traffic-sign-recognition2.git
+cd traffic-sign-recognition2
 ```
 
-## How to run the evaluation scripts
+### 2. Create a virtual environment
 
-All scripts resolve paths relative to their own file location, but run them from the
-project root with the venv interpreter:
+On Windows PowerShell:
 
-```bash
-# M1 - held-out evaluation (writes results/eval_metrics.json)
-venv/Scripts/python eval_m1.py
-
-# M1 - plus train-vs-test leakage analysis (writes results/leakage_report.json)
-venv/Scripts/python eval_m1.py --leakage-check
-
-# M2 - temperature scaling + abstention threshold (writes results/calibration.json)
-venv/Scripts/python calibrate_m2.py
-
-# M3 - corruption engine + degradation curves (writes results/degradation_curves.json)
-venv/Scripts/python corrupt_m3.py
-
-# M3 - determinism check only
-venv/Scripts/python corrupt_m3.py --test-determinism
+```powershell
+py -3.12 -m venv venv
 ```
 
-On macOS/Linux use `venv/bin/python` instead of `venv/Scripts/python`.
+### 3. Activate the virtual environment
 
+```powershell
+.\venv\Scripts\Activate.ps1
+```
 
-## Results (verified)
+If PowerShell blocks activation, you can use Command Prompt instead:
 
-All numbers below come from artifacts in `results/`, not from README claims.
+```cmd
+venv\Scripts\activate.bat
+```
 
-| Metric | Value | Source |
-| --- | --- | --- |
-| Test accuracy (12,630 images) | 95.76 % (0.9576) | `results/eval_metrics.json` |
-| Test images evaluated | 12,630 (0 skipped) | `results/eval_metrics.json` |
-| Macro F1 score | 0.940 | `results/classification_report.txt` |
-| Weighted F1 score | 0.957 | `results/classification_report.txt` |
-| ECE before calibration | 0.0072 | `results/calibration.json` |
-| ECE after calibration | 0.0010 | `results/calibration.json` |
-| Temperature T | 0.4884 | `results/calibration.json` |
-| Abstention threshold tau | 0.9990 | `results/calibration.json` |
-| Test coverage @ tau | 87.12 % | `results/calibration.json` |
-| Test accuracy @ tau | 99.32 % | `results/calibration.json` |
-| Baseline accuracy (corruption sev 0) | 96.00 % | `results/degradation_curves.json` |
-| Leaked test images | 8 of 12,630 | `results/leakage_report.json` |
+### 4. Install dependencies
 
-Validation accuracy 99.29 % is printed to stdout by `train_model.py` only and is NOT
-backed by a saved artifact, so it is not reported as verified here.
+If the repository contains `requirements.txt`, run:
 
-Best performing classes include **Stop** (F1 0.998) and **Yield** (F1 0.995). The
-weakest classes are **Pedestrians** (recall 0.483) and **Beware of ice/snow**
-(F1 0.749). Full per-class details are in `results/classification_report.txt`.
-Training curves are in `results/accuracy.png` and `results/loss.png`, and the confusion
-matrix is in `results/confusion_matrix.png`.
+```powershell
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+If dependency installation fails, check the Python and TensorFlow versions specified by the project before changing package versions.
+
+## Run the Application
+
+From the project root directory, with the virtual environment activated, run:
+
+```powershell
+streamlit run app.py
+```
+
+Streamlit will print a local URL in the terminal. Open that URL in your browser.
+
+## How to Use
+
+1. Start the Streamlit application.
+2. Open the **Image Recognition** page.
+3. Upload a supported traffic-sign image.
+4. Wait for the model to process the image.
+5. Review the predicted class and the confidence information shown by the application.
+
+For meaningful results, use a clear image that resembles the dataset's traffic-sign images.
 
 ## Limitations
 
-- **The test set is NOT fully held out.** 8 of 12,630 test images are byte-identical to
-  train images (all class 14 / Stop, recording track 00023). Reported accuracy may be
-  slightly inflated. Hashing is a lower bound; temporal leakage is not ruled out.
-- **Calibration and abstention were fit on a validation split derived from the training
-  data** (80/20, seed 42), not an independent held-out set; validation metrics are
-  optimistic (validation accuracy at tau = 100.00 %).
-- **Abstention threshold is coverage-targeted** (accept top 95 %), tau ~ 0.999, giving
-  test coverage ~ 87.12 %.
-- **Two weight sets exist** (`traffic_sign_model.keras` for metrics,
-  `traffic_sign_model_graphs.keras` for training curves); weights are not proven identical.
-- **Corruptions are applied to 32×32 model inputs**, not original-resolution images.
-- **Occlusion is a hand-placed black patch**, not an adversarial attack.
-- **Rain accuracy is non-monotonic** across severities (random drop placement).
-- The model only knows the 43 GTSRB classes; signs outside those classes are forced into
-  one of them.
-- Images are resized to 32×32 before prediction, so fine details are lost.
-- Signs that occupy only a small part of the image, or are heavily blurred or occluded,
-  are likely to be misclassified.
-- High confidence does not guarantee correctness. A prediction with 99 % confidence
-  can still be wrong.
-- This is an educational/demo system. It is NOT production-ready and must not be used
-  for safety-critical decisions.
-- Failure atlas (UMAP embeddings) is not yet implemented.
+- The current implementation is an **image classifier**, not a full object-detection system.
+- It does not currently provide bounding boxes for traffic signs.
+- The model is based on GTSRB and should not be assumed to recognize Indian traffic signs reliably.
+- The current application scope is image upload/classification; webcam-based real-time recognition is not included in the described scope.
+- Performance can be affected by blur, lighting, angle, occlusion, image quality, and signs that differ from the training dataset.
+- The validation results may be optimistic because the reported split may contain related or near-duplicate images across training and validation data.
 
-## Tech stack
+## Future Improvements
 
-- Python 3.11
-- TensorFlow 2.21.0 / Keras 3.15.1
-- OpenCV (headless) for image processing
-- NumPy, Pillow
-- Streamlit 1.67.0 for the web interface
-- GTSRB dataset
+- Evaluate with a track-wise or source-group-wise split to reduce near-duplicate data leakage.
+- Retrain and report results using a clearly documented independent test set.
+- Add an object-detection model if bounding-box localization or multiple-sign detection is required.
+- Collect and evaluate on an appropriate Indian traffic-sign dataset before claiming Indian-road support.
+- Add webcam or video inference only after implementing and testing that functionality.
+- Improve robustness testing across lighting, blur, weather, occlusion, and other real-world conditions.
+- Document exact dataset preparation, training settings, model files, and reproducible evaluation commands.
 
+## Academic Project Information
 
-## Known issue: validation split
+**Project Title:** Traffic Sign Recognition AI  
+**Domain:** Computer Vision and Intelligent Transportation  
+**Primary Tools:** Python and TensorFlow  
+**Interface:** Streamlit  
+**Dataset:** German Traffic Sign Recognition Benchmark (GTSRB)  
+**Model:** Convolutional Neural Network (CNN)
 
-Calibration split: validation images came from a random split of the training data, so near-identical frames of the same sign can be on both sides. Calibration results are optimistic; a track-wise split is future work.
+### Student / Team Details
+
+Replace the placeholders below with your actual academic details:
+
+- **Student Name:** [Your Name]
+- **USN / Roll Number:** [Your USN or Roll Number]
+- **Department:** [Department Name]
+- **College:** [College Name]
+- **Guide:** [Guide Name]
+- **Academic Year:** [Academic Year]
+
+## Acknowledgements
+
+This project uses the German Traffic Sign Recognition Benchmark (GTSRB) as its dataset source. Please retain the dataset's original terms of use and cite the dataset appropriately in your academic report and presentation.
+
+---
+
+**Note:** This README describes the project scope and experiment values supplied for this project. Before submission, verify that every listed page, script, dependency, model artifact, and experiment output is present in the GitHub repository and update this document if the repository has changed.
